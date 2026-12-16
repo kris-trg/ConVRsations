@@ -1,52 +1,58 @@
-# Beratungszimmer
+# ConVRsations
 
-Eine VR-Anwendung für Meta Quest, entwickelt in Unity 6.3 LTS mit der Universal Render Pipeline (URP).
+ConVRsations is a VR-application for Meta Quest, developed in Unity 6.3 LTS using the Universal Render Pipeline (URP).
 
-## Projektstruktur (Assets/)
+## Structure (Assets/)
 
 ```
 Assets/
-├── Editor/		    # Import Script für Rocketbox-Avatare
-├── Environment/            # Prefabs und Materialien der Umgebung
+├── Environment/            # Prefabs and materials for the virtual environment
 ├── Logo/        	    # ConVRsations Logo
-├── NPC/		    # Assets für Animationen und Avatare
-├── Prefabs/		    # Avatar-Prefabs
-├── Samples/                # XR Interaction Toolkit Beispiel-Assets
-├── Scenes/                 # Unity-Szenen der Anwendung
+├── NPC/		    # Assets for avatars and their animations
+├── Prefabs/		    # Avatar prefabs
+├── Samples/                # XR Interaction Toolkit sample assets
+├── Scenes/                 # Unity Scenes
 ├── SCRIPTS/		    # CSharp Scripts
-├── Settings/               # URP-Renderer und Rendering-Settings
-├── TextMesh Pro/           # TextMeshPro-Ressourcen (Fonts, Shader)
-├── URPDefaultResources/    # Standard-URP-Ressourcen
-├── VRTemplateAssets/       # VR-Template Assets (Controller-Modelle etc.)
-├── XR/                     # XR Interaction Toolkit Konfiguration
+├── Settings/               # URP renderer and renderer settings
+├── TextMesh Pro/           # TextMeshPro resources (Fonts, Shader)
+├── URPDefaultResources/    # Standard URP resources
+├── VRTemplateAssets/       # VR-Template Assets (Controller-Models etc.)
+├── XR/                     # XR Interaction Toolkit configurations
 └── XRI/                    # XR Interaction Toolkit Default Input Actions
 ```
 
-> **Hinweis:** Ordner wie `Library/`, `Temp/`, `Obj/` und `Logs/` werden lokal von Unity generiert und sind nicht im Repository enthalten (siehe `.gitignore`).
+## Prerequisites
 
-## Voraussetzungen
-
-- **Unity 6.3 LTS** (mit Android Build Support / Meta Quest)
+- **Unity 6.3 LTS** (Build Support for Android / Meta Quest)
 - **Universal Render Pipeline (URP)**
 - **XR Interaction Toolkit** (via Package Manager)
 - **ProBuilder** (via Package Manager)
 
 ## Setup
 
-1. Repository klonen:
+1. Clone this repo:
    ```
-   git clone https://gitlab.com/USERNAME/beratungszimmer.git
+   git clone https://gitlab.com/USERNAME/ConVRsations.git
    ```
-2. Projekt in Unity Hub öffnen (Unity 6.3 LTS auswählen)
-3. Beim ersten Öffnen generiert Unity die `Library/`-Ordner automatisch – das kann einige Minuten dauern
+2. Open project in Unity
 
-## Fixes
+3. Create an ApiConfig.asset file and add your API keys. We use Azure and Claude, you'll have to adapt the scripts in the SCRIPTS/AI folder if you use different AI.  Drag the file to all necessary fields in the inspector window (AIConversationManager.cs, AvatarSelectionUI.cs, AvatarSpawner.cs).
 
-1. Einige Assets wurden aus Lizenzgründen mit Platzhaltern ersetzt und müssen vor dem Anfertigen eines Build ausgetauscht werden. Die ursprünglich verwendeten Assets sind im Dokument **BasicSceneHierarchy.txt** verlinkt.
-2. Der Ordner **Authoring** enthält eine Anleitung zum Erstellen funktionierender Prompts für das Beratungstraining sowie eine zip-komprimierte Anwendung, die diese Prompts korrekt formatiert. Die Datei muss anschließend im **ConfigUIManager.cs** Script ergänzt werden.
+4. Change the reference link (MainMenu/Canvas/Panel_Config/Prompt Cloud URL) to wherever you store your prompts, or use the default: https://raw.githubusercontent.com/kris-trg/ConVR-Light-Release/main/Prompts/prompts.json
+
+5. The folder **Authoring** contains instructions for creating usable pormpts for the virtual conversation training as well as a zip-compressed application that formats those prompts correctly. Files created through this app need to be referneces in the **ConfigUIManager.cs** script, so ConVRsations can access them.
+
+6. For licensing reasons, some assets have been replaced with placeholders. Swap them out before creating a build. The original assets are linked in the **BasicSceneHierarchy.txt** document.
 
 ## Build & Deployment
 
 1. **File → Build Settings** → Platform: Android → Meta Quest
-2. **Build And Run** oder APK exportieren
-3. APK via **SideQuest** auf das Quest-Headset übertragen (Developer Mode erforderlich)
+2. **Build And Run** or export as APK 
+3. Load APK onto head mounted display (for example via **SideQuest**)
+
+## License
+
+The software code of this project is licensed under the GNU General Public License v3.0
+Educational materials and original learning resources accompanying the application are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+Assets in the Folder Assets/Environment/Furniture have been released into the Public Domain (CC0 1.0) by the creators of ConVRsations.
+
