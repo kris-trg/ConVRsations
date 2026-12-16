@@ -52,7 +52,7 @@ Assets/
 
 ## License
 
-The software code of this project is licensed under the GNU General Public License v3.0
-Educational materials and original learning resources accompanying the application are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-Assets in the Folder Assets/Environment/Furniture have been released into the Public Domain (CC0 1.0) by the creators of ConVRsations.
+- The software code of this project is licensed under the GNU General Public License v3.0
+- Educational materials and original learning resources accompanying the application are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+- Assets in the Folder Assets/Environment/Furniture have been released into the Public Domain (CC0 1.0) by the creators of ConVRsations.
 
